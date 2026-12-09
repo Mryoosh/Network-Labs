@@ -1,0 +1,48 @@
+SW-Ac-R1
+
+
+
+en
+conf t
+span mode rapid
+host SW-Ac-R1
+vlan 100
+vlan 101
+vlan 102
+vlan 103
+ex
+int ra gig 0/0-3 , gig 1/0-3 , gig 3/0-1
+sh
+ex
+int gig 3/3
+no sh
+sw tr encap dot
+sw mode tr
+sw tr allow vlan 100-103
+!
+int gig 0/0
+no sh
+sw host 
+sw acc vlan 100
+span bpduguard ena
+!
+int gig 0/1
+no sh
+sw host 
+sw acc vlan 101
+span bpduguard ena
+!
+int gig 0/2
+no sh
+sw host 
+sw acc vlan 102
+span bpduguard ena
+!
+int gig 0/3
+no sh
+sw host 
+sw acc vlan 103
+span bpduguard ena
+ex
+do wr
+

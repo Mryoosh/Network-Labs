@@ -1,0 +1,47 @@
+R2
+
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 10.10.0.2 255.255.255.252
+ip ospf 1 area 0
+ip ospf hello 2
+ip ospf dead 8
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+!
+int fa 1/0
+no sh 
+ip add 20.20.0.1 255.255.255.252
+ip ospf 1 area 0
+!
+int fa 2/0
+no sh 
+ip add 20.20.1.1 255.255.255.252
+ip ospf 1 area 0
+ex
+router ospf 1 
+router-id 2.2.2.2
+auto ref 1000
+passive default
+no passive fa 0/0
+ex
+ip prefix-list packet-filter seq 10 permit 10.10.0.0/30
+ip prefix-list packet-filter seq 20 permit 10.10.1.0/30
+router bgp 6000
+bgp router-id 2.2.2.2
+neighbor 10.10.0.1 remote-as 6000
+neighbor 10.10.1.2 remote-as 6000
+neighbor 20.20.0.2 remote-as 6100
+neighbor 20.20.1.2 remote-as 6100
+neighbor 20.20.0.2 prefix-list packet-filter out
+neighbor 20.20.1.2 prefix-list packet-filter out
+network 10.10.0.0 mask 255.255.255.252
+network 20.20.0.0 mask 255.255.255.252
+network 20.20.1.0 mask 255.255.255.252
+ex
+do wr
+

@@ -1,0 +1,21 @@
+R-Respina
+
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 50.50.50.2 255.255.255.252
+!
+int fa 1/0
+no sh
+ip add 100.100.100.1 255.255.255.252
+ex
+router bgp 6100
+network 50.50.50.0 mask 255.255.255.252
+network 100.100.100.0 mask 255.255.255.252
+neighbor 100.100.100.2 remote-as 6000
+ex
+do wr
+

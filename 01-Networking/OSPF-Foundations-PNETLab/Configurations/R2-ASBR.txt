@@ -1,0 +1,43 @@
+R2-ASBR
+
+
+en
+conf t
+int fa 1/0
+no sh
+ip add 10.10.12.2 255.255.255.252
+ip ospf 1 area 0
+ip ospf hello 2 
+ip ospf dead 8
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+!
+int fa 4/0
+no sh
+ip add 10.10.24.1 255.255.255.252
+ip ospf 1 area 0
+ip ospf hello 2 
+ip ospf dead 8
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+!
+int fa 0/0
+no sh
+ip add 10.10.26.1 255.255.255.252
+ex
+router ospf 1
+router-id 2.2.2.2
+passive default
+no passive fa 0/0
+no passive fa 1/0
+no passive fa 4/0
+redistribute eigrp 1 subnets
+summary-address 172.16.0.0 255.255.252.0
+auto reference 1000
+ex
+router eigrp 1
+eigrp router-id 2.2.2.2
+network 10.10.26.0 0.0.0.3
+redistribute ospf 1 metric 10000 100 255 1 1500
+ex
+do wr

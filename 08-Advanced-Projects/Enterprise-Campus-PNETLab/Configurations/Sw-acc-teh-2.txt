@@ -1,0 +1,62 @@
+Sw-acc-teh-2
+
+
+
+en
+conf t
+host Sw-acc-teh-2
+span portfast default
+span mode rapid
+!
+err recovery cause bpdu
+err recovery interval 1800
+!
+username admax pri 15 secret <REDACTED_SECRET>
+enable secret <REDACTED_SECRET>
+ip domain-name maindomain.local
+crypto key gen rsa mod 2048
+ip ssh ver 2
+line con 0
+exec-time 0 0
+logging syn 
+exit
+line vty 0 2
+login local
+logging syn
+trans input ssh
+trans output none
+exec-time 0 0
+!
+int ra eth 0/0-3 , eth 1/0-3
+sh
+ex
+vlan 10
+name Servers
+vlan 20
+name IT
+vlan 30 
+name HR
+ex
+int ra eth 0/0-1
+no sh
+sw tr encap dot
+sw mode tr
+!
+int ra eth 0/2-3
+no sh 
+sw host
+sw acc vlan 30
+!sw port-sec 
+!sw port-sec violation res
+!sw port-sec max 4
+!sw port-sec mac sticky 
+!sw port-sec aging time 60
+!sw port-sec aging type inac
+span bpduguard ena
+no cdp ena
+ex
+int loop 1
+no sh
+ip add 200.200.200.5 255.255.255.240
+ex
+do wr

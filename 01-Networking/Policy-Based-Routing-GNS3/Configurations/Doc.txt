@@ -1,0 +1,8 @@
+Doc
+
+
+eigrp router-id
+R-Edg-Teh = 1.1.1.1
+Sw-Dist-Teh-1 = 2.2.2.2
+Sw-Dist-Teh-2 = 3.3.3.3
+

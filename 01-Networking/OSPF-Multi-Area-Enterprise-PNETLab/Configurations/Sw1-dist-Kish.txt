@@ -1,0 +1,56 @@
+Sw1-dist-Kish
+
+
+en
+conf t
+hostname Sw1-dist-Kish
+span mode rapid
+span vlan 20 root primary
+span vlan 1 root primary
+ip routing
+vlan 20
+exit
+int ra eth 0/0 , eth 0/1-3 , eth 1/0-3 , eth 2/0-3 , eth 3/0-3
+sh
+!
+int eth 0/1
+no sh
+sw tr encap dot
+sw mode tr
+!
+int eth 0/0
+no sh
+no sw
+ip add 20.20.20.9 255.255.255.252
+ip ospf 1 area 20
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip ospf hello 2
+ip ospf dead 8 
+!
+int eth 3/3
+no sh
+no sw
+ip add 20.20.20.2 255.255.255.252
+ip ospf 1 area 20
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip ospf hello 2
+ip ospf dead 8 
+!
+int vlan 20
+no sh
+ip add 192.168.20.2 255.255.255.0
+vrrp 20 ip 192.168.20.1
+vrrp 20 pri 110
+vrrp 20 preempt
+ip ospf 1 area 20
+exit
+router ospf 1
+router-id 2.2.2.2
+passive default
+no passive eth 0/0
+no passive eth 3/3
+exit
+do wr
+

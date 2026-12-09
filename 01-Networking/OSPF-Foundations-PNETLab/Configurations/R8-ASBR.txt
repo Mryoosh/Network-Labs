@@ -1,0 +1,30 @@
+R8-ASBR
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 20.20.20.3 255.255.255.248
+ip ospf 1 area 20
+ip ospf hello 2 
+ip ospf dead 8
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+!
+int fa 1/0
+no sh
+ip add 10.10.68.2 255.255.255.252
+ex
+ip route 172.16.0.0 255.255.0.0 10.10.68.1
+router ospf 1
+router-id 8.8.8.8
+passive default
+no passive fa 0/0
+no passive fa 1/0
+auto reference 1000
+redist static metric 5 metric-type 1
+area 20 nssa
+ex
+do wr
+

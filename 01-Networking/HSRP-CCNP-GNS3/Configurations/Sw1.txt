@@ -1,0 +1,18 @@
+Sw1
+
+
+
+en
+conf t
+span mode rapid
+vlan 10
+vlan 20
+exit
+int ra fa 1/0 -3
+no sh
+sw tr encap dot1q
+sw mode tr
+sw tr native vlan 86
+ex
+do wr
+

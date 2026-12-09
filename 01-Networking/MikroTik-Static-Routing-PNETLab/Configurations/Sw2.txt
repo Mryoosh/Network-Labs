@@ -1,0 +1,55 @@
+Sw2
+
+
+
+en
+conf t
+host Sw2
+span mode rapid 
+username admax pri 15 secret <REDACTED_SECRET>
+enable sec 123456
+ip domain-name it.local
+crypto key gen rsa mod 2048
+ip ssh ver 2
+line vty 0 1
+login local 
+logging sy
+trans in ssh
+trans out non
+exit
+int vlan 1
+no sh
+ip add 172.16.20.10 255.255.255.0
+!
+int ra eth 0/0-3 , eth 1/0-3 , eth 2/0-3 , eth 3/0-3
+sh
+ex
+int eth 3/3
+no sh
+sw tr encap dot
+sw mode tr
+!sw noneg
+!
+int eth 0/0
+no sh 
+sw host 
+sw port-sec 
+sw port-sec max 3
+sw port-sec aging type inac
+sw port-sec aging time 120
+sw port-sec violation res
+sw port-sec mac sticky
+no cdp ena
+ex
+span portfast bpdufilter default
+ip default-gate 172.16.20.1
+!
+ip access-list ext blk-mndp
+15 deny udp any any eq 5678
+20 permit ip any any
+exit
+int eth 3/3
+ip access-group blk-mndp in
+ex
+do wr
+

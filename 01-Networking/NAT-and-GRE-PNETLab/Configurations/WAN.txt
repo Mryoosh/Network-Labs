@@ -1,0 +1,26 @@
+WAN
+
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 45.45.45.1 255.255.255.252
+!
+int fa 1/0
+no sh
+ip add 45.45.45.5 255.255.255.252
+!
+int loo 1
+ip add 8.8.8.8 255.255.255.255
+ex
+router bgp 6500
+network 45.45.45.0 mask 255.255.255.252
+network 45.45.45.4 mask 255.255.255.252
+network 8.8.8.8 mask 255.255.255.255
+neighbor 45.45.45.2 remote-as 6500
+neighbor 45.45.45.6 remote-as 6500
+exit
+do wr
+

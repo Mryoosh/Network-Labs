@@ -1,0 +1,20 @@
+R-INT
+
+
+
+en
+conf t
+int eth 0/0
+no sh
+ip add 100.100.10.2 255.255.255.252
+!
+int eth 0/1
+no sh
+ip add 100.100.20.2 255.255.255.252
+!
+int eth 0/2
+no sh
+ip add 100.100.30.2 255.255.255.252
+ex
+do wr
+

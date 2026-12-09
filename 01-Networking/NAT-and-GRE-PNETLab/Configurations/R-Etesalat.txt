@@ -1,0 +1,22 @@
+R-Etesalat
+
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 200.200.200.1 255.255.255.252
+!
+int fa 1/0
+no sh
+ip add 45.45.45.6 255.255.255.252
+ex
+router bgp 6500
+network 45.45.45.4 mask 255.255.255.252
+network 200.200.200.0 mask 255.255.255.252
+neighbor 45.45.45.5 remote-as 6500
+neighbor 45.45.45.2 remote-as 6500
+exit
+do wr
+

@@ -1,0 +1,13 @@
+R1
+
+
+en
+conf t
+fhrp version vrrp v2
+int eth 0/0
+no sh
+ip add 192.168.10.2 255.255.255.0
+vrrp 10 ip 192.168.10.1
+vrrp 10 priority 110
+ex
+do wr

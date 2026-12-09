@@ -1,0 +1,31 @@
+Sw1-acc-HQ
+
+
+en
+conf t
+hostname Sw1-acc-HQ
+span mode rapid
+vlan 10
+exit
+int ra eth 0/0-3 , eth 1/0-3 , eth 2/0-3 , eth 3/0-3
+sh
+!
+int ra eth 3/2-3
+no sh
+sw tr encap dot
+sw mode tr
+!
+int eth 0/0
+no sh
+sw host
+sw acc vlan 10
+sw port-sec
+sw port-sec violation restrict
+sw port-sec mac sticky
+sw port-sec max 2
+sw port-sec aging type inac
+sw port-sec aging time 1440 
+ex
+span portfast bpdufilter default
+do wr
+

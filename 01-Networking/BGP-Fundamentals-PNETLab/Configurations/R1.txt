@@ -1,0 +1,19 @@
+R1
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 10.10.10.1 255.255.255.252
+!
+int lo 1
+ip add 50.50.50.1 255.255.255.0
+ex
+router bgp 6000
+bgp router-id 1.1.1.1
+network 10.10.10.0 mask 255.255.255.252
+network 50.50.50.0 mask 255.255.255.0
+neighbor 10.10.10.2 remote-as 6100
+ex
+do wr

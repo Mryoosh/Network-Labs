@@ -1,0 +1,29 @@
+Sw-acc-teh-1
+
+
+
+en
+conf t
+span mode rapid
+int ra eth 0/0 -3
+sh
+ex
+int eth 0/0
+no sh
+sw host
+sw access vlan 10
+no cdp ena
+!
+int eth 0/1
+no sh
+sw host
+sw access vlan 20
+no cdp ena
+!
+int eth 0/3
+no sh
+sw tr encap dot1q
+sw mode tr
+ex
+do wr
+

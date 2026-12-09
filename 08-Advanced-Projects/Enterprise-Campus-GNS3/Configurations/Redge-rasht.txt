@@ -1,0 +1,80 @@
+Redge-rasht
+
+
+
+
+en
+conf t
+host Redge-rasht
+!
+username admax pri 15 secret <REDACTED_SECRET>
+enable sec <REDACTED_SECRET>
+line con 0
+logging sy
+exec-ti 0 0
+exit
+line vty 0 2
+login local
+logging sy
+trans input ssh
+trans out none
+exec-t 0 0
+exit
+ip domain-name maindomain.local
+crypto key gen rsa mod 2048
+ip ssh ver 2
+!
+int ra gig 1/0 , gig 2/0
+no sh
+channel-group 1
+ex
+int port-channel 1
+no sh
+ex
+int port-channel 1.10
+no sh
+encap dot 10
+ip add 172.16.10.1 255.255.255.0
+ip nat inside
+ip ospf 1 area 0
+!
+int port-channel 1.20
+no sh
+encap dot 20
+ip add 172.16.20.1 255.255.255.0
+ip nat inside
+ip ospf 1 area 0
+ip helper-address 172.16.10.100
+!
+int port-channel 1.30
+no sh
+encap dot 30
+ip add 172.16.30.1 255.255.255.0
+ip nat inside
+ip ospf 1 area 0
+ip helper-address 172.16.10.100
+!
+int gig 6/0
+no sh
+ip add 20.20.20.6 255.255.255.252
+ip nat outside
+ex
+access-list 100 permit ip any any
+ip nat inside source list 100 int gig 6/0 overload
+!
+int tunnel 1
+no sh
+tunnel source gig 6/0
+tunnel dest 20.20.20.2
+ip add 100.100.100.2 255.255.255.252
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip ospf 1 area 0
+ex
+router ospf 1
+router-id 2.2.2.1
+auto ref 1000
+ex
+ip route 0.0.0.0 0.0.0.0 20.20.20.5
+do wr
+

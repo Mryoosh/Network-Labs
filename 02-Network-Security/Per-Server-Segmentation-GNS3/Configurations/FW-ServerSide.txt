@@ -1,0 +1,53 @@
+FW-ServerSide
+
+
+
+en
+conf t
+hostname FW-ServerSide
+int eth 0/0
+no sh
+!
+int eth 0/0.100
+no sh
+encap dot 100
+ip add 172.16.0.1 255.255.255.252
+!
+int eth 0/0.101
+no sh
+encap dot 101
+ip add 172.16.0.5 255.255.255.252
+!
+int eth 0/0.102
+no sh
+encap dot 102
+ip add 172.16.0.9 255.255.255.252
+!
+int eth 0/0.103
+no sh
+encap dot 103
+ip add 172.16.0.13 255.255.255.252
+!
+int eth 1/3
+no sh
+ip add 20.20.20.2 255.255.255.252
+ex
+ip route 0.0.0.0 0.0.0.0 20.20.20.1
+!
+ip access ext C-T-S
+10 permit ip any host 172.16.0.6
+11 permit ip 192.168.0.0 0.0.255.255 172.16.0.0 0.0.3.255
+ex
+int eth 1/3
+ip access-group C-T-S in
+ex
+ip access-list ext DC-OUT
+10 deny ip host 172.16.0.2 host 172.16.0.10
+15 permit ip host 172.16.0.2 172.16.0.0 0.0.3.255
+20 permit ip host 172.16.0.2 192.168.0.0 0.0.255.255 
+ex
+int eth 0/0.100
+ip access-group DC-OUT in
+ex
+do wr
+

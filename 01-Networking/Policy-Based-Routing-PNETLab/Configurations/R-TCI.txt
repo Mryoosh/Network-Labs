@@ -1,0 +1,21 @@
+R-TCI
+
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 50.50.50.10 255.255.255.252
+!
+int fa 1/0
+no sh
+ip add 200.200.200.1 255.255.255.252
+ex
+router bgp 6300
+network 50.50.50.8 mask 255.255.255.252
+network 200.200.200.0 mask 255.255.255.252
+neighbor 200.200.200.2 remote-as 6000
+ex
+do wr
+

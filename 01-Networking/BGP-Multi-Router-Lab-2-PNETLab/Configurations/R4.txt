@@ -1,0 +1,29 @@
+R4
+
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 20.20.0.2 255.255.255.252
+!
+int fa 1/0
+no sh 
+ip add 20.20.2.1 255.255.255.252
+ex
+router eigrp 1 
+eigrp router-id 4.4.4.4
+network 20.20.0.0 0.0.0.3
+network 20.20.2.0 0.0.0.3
+passive fa 0/0
+ex
+router bgp 6100
+bgp router-id 4.4.4.4
+neighbor 20.20.2.2 remote-as 6100
+neighbor 20.20.0.1 remote-as 6000
+network 20.20.0.0 mask 255.255.255.252
+network 20.20.2.0 mask 255.255.255.252
+ex
+do wr
+

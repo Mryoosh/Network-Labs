@@ -1,0 +1,26 @@
+R6
+
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 40.40.0.2 255.255.255.252
+!
+int fa 1/0
+no sh 
+ip add 30.30.0.2 255.255.255.252
+int loo 1
+ip add 100.100.100.1 255.255.255.0
+ex
+router bgp 6200
+bgp router-id 6.6.6.6
+neighbor 40.40.0.1 remote-as 6000
+neighbor 30.30.0.1 remote-as 6100
+network 40.40.0.0 mask 255.255.255.252
+network 30.30.0.0 mask 255.255.255.252
+network 100.100.100.0 mask 255.255.255.0
+ex
+do wr
+

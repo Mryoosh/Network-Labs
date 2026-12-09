@@ -1,0 +1,18 @@
+Management IP
+
+
+200.200.200.0/28
+255.255.255.240
+
+
+
+Redge-teh    = .1
+Swdist-teh-1 = .2
+Swdist-teh-2 = .3
+Swacc-teh-1  = .4
+Swacc-teh-2  = .5
+
+
+Redge-rasht    = .6
+Swacc-rasht-1  = .7
+

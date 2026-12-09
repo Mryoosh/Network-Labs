@@ -1,0 +1,14 @@
+R1
+
+
+en
+conf t
+int eth 0/0
+no sh
+ip add dhcp
+ex
+snmp-server community <REDACTED_COMMUNITY> ro
+snmp-server host 192.168.1.100 <REDACTED_COMMUNITY>
+snmp-server enable traps
+do wr
+

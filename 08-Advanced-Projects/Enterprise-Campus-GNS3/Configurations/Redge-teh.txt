@@ -1,0 +1,70 @@
+Redge-teh
+
+
+
+
+en
+conf t
+host Redge-teh
+!
+username admax pri 15 secret <REDACTED_SECRET>
+enable sec <REDACTED_SECRET>
+line con 0
+logging sy
+exec-ti 0 0
+exit
+line vty 0 2
+login local
+logging sy
+trans input ssh
+trans out none
+exec-t 0 0
+exit
+ip domain-name maindomain.local
+crypto key gen rsa mod 2048
+ip ssh ver 2
+!
+int gig 1/0
+no sh
+ip add 10.10.10.1 255.255.255.252
+ip ospf 1 area 0
+!ip ospf 1 hello 2
+!ip ospf 1 dead 8
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip nat inside
+!
+int gig 2/0
+no sh
+ip add 10.10.10.5 255.255.255.252
+ip ospf 1 area 0
+!ip ospf 1 hello 2
+!ip ospf 1 dead 8
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip nat inside
+ex
+int gig 6/0
+no sh
+ip add 20.20.20.2 255.255.255.252
+ip nat outside
+ex
+access-list 100 permit ip any any
+ip nat inside source list 100 int gig 6/0 overload
+!
+int tunnel 1
+no sh
+tunnel source gig 6/0
+tunnel dest 20.20.20.6
+ip add 100.100.100.1 255.255.255.252
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip ospf 1 area 0
+ex
+router ospf 1
+router-id 1.1.1.1
+auto ref 1000
+ex
+ip route 0.0.0.0 0.0.0.0 20.20.20.1
+do wr
+

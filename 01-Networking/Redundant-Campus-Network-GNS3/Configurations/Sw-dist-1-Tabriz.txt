@@ -1,0 +1,109 @@
+Sw-dist-1-Tabriz
+
+
+en
+conf t
+ip routing
+ip route 0.0.0.0 0.0.0.0 100.100.100.1
+ip route 0.0.0.0 0.0.0.0 10.10.10.2 2
+vlan 10
+vlan 20
+ex
+span vlan 10 root primary
+span vlan 20 root sec
+!
+ip dhcp exc 192.168.10.1 192.168.10.10
+ip dhcp exc 192.168.20.1 192.168.20.10
+ip dhcp pool vlan10
+network 192.168.10.0 /24
+default-router 192.168.10.1
+dns 192.168.1.1
+exit
+ip dhcp pool vlan20
+network 192.168.20.0 /24
+default-router 192.168.20.1
+dns 192.168.1.1
+exit
+!
+int vlan 1 
+no sh
+ip add 192.168.1.2 255.255.255.0
+ip ospf 1 area 1
+ex
+!
+int vlan 10 
+no sh
+ip add 192.168.10.2 255.255.255.0
+standby 10 ip 192.168.10.1
+standby 10 pri 110
+standby 10 preempt
+standby 10 time 2 8
+standby version 2
+standby 10 authentication <REDACTED_SECRET> 
+ip ospf 1 area 1
+ex
+!
+int vlan 20 
+no sh
+ip add 192.168.20.2 255.255.255.0
+standby 20 ip 192.168.20.1
+standby 20 pri 100
+standby 20 preempt
+standby 20 time 2 8
+standby version 2
+standby 10 authentication <REDACTED_SECRET> 
+ip ospf 1 area 1
+ex
+!
+username admax pri 15 secret <REDACTED_SECRET>
+ip domain-name local.local
+crypto key gen rsa mod 2048
+ip ssh ver 2
+line vty 0 3
+trans input ssh
+trans output none
+login local
+exec-time 5
+exit
+!
+int ra fa 1/0 -15
+sh
+!
+int fa 1/0
+no sh
+sw
+sw mode tr
+!
+int fa 1/1
+no sh
+sw
+sw mode tr
+!
+int fa 1/14
+no sh
+no sw
+ip add 10.10.10.1 255.255.255.252
+ip ospf 1 area 1
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+!!ip ospf 1 hello 2 
+!!ip ospf 1 dead 8
+!
+int fa 1/15
+no sh
+no sw
+ip add 100.100.100.2 255.255.255.252
+ip ospf 1 area 1
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+!!ip ospf 1 hello 2 
+!!ip ospf 1 dead 8
+ex
+router ospf 1 
+router-id 2.2.2.2
+passive default
+no passive fa 1/14
+no passive fa 1/15
+auto reference 1000
+ex
+do wr

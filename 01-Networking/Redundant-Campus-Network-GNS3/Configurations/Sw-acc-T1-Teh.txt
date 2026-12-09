@@ -1,0 +1,64 @@
+Sw-acc-T1-Teh
+
+
+en
+conf t
+host Sw-acc-T1-Teh
+span mode rapid
+err recovery cause bpdu
+err recovery inter 1800
+username admax pri 15 secret <REDACTED_SECRET>
+ip domain-name local.local
+crypto key gen rsa mod 2048
+ip ssh ver 2
+line vty 0 3
+trans input ssh
+trans output none
+login local
+exec-time 5
+exit
+line con 0
+exec-time 0 0
+exit
+!
+!
+int ra gig 0/0 -3 , gig 1/0 -3 , gig 2/0 -3 , gig 3/0 -3
+sh 
+ex
+vlan 10
+vlan 20
+ex
+int gig 0/0
+no sh
+sw host
+sw acc vlan 10
+span portfast edge
+sw port-sec
+sw port-sec mac sticky
+sw port-sec aging time 5
+sw port-sec aging type inac
+sw port-sec max 5
+sw port-sec violation restrict
+span bpduguard ena
+!
+!
+int gig 0/1
+no sh
+sw host
+sw acc vlan 20
+span portfast edge
+sw port-sec
+sw port-sec mac sticky
+sw port-sec aging time 5
+sw port-sec aging type inac
+sw port-sec max 5
+sw port-sec violation restrict
+span bpduguard ena
+!
+!
+int ra gig 3/2 -3
+no sh 
+sw trunk encap dot
+sw mode tr
+ex
+do wr

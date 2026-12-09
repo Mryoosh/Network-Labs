@@ -1,0 +1,39 @@
+R6
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 10.10.26.2 255.255.255.252
+!
+int fa 1/0
+no sh
+ip add 10.10.68.1 255.255.255.252
+!
+int loop 1
+ip add 172.16.0.1 255.255.255.0
+!
+int loop 2
+ip add 172.16.1.1 255.255.255.0
+!
+int loop 3
+ip add 172.16.2.1 255.255.255.0
+!
+int loop 4
+ip add 172.16.3.1 255.255.255.0
+ex
+router eigrp 1
+eigrp router-id 6.6.6.6
+network 172.16.0.0 0.0.3.255
+network 10.10.26.0 0.0.0.3
+ex
+ip sla 1
+icmp-echo 20.20.20.3 source-int fa 1/0
+exit
+ip sla schedule 1 start now life forever
+track 1 ip sla 1
+exit
+ip route 20.20.20.0 255.255.255.248 10.10.68.2 track 1
+ip route 192.168.4.0 255.255.252.0 10.10.68.2 track 1
+do wr

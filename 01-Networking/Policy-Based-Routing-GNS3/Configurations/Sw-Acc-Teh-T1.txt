@@ -1,0 +1,66 @@
+Sw-Acc-Teh-T1
+
+
+
+en
+conf t
+host Sw-Acc-Teh-T1
+span mode mst
+span mst conf
+name mst 
+revi 1
+instance 1 vlan 10,20
+instance 2 vlan 30,40
+exit
+vlan 10
+name IT
+vlan 20 
+name Accounting
+Vlan 30 
+name HR
+vlan 40
+name Herasat
+exit
+int ra gig 0/0-3 , gig 1/0-3 , gig 2/0-3 , gig 3/0-3
+sh
+ex
+int gig 0/0
+no sh
+sw host
+sw access vlan 10
+sw port-sec 
+sw port-sec max 5
+sw port-sec mac sticky
+sw port-sec violation restrict
+sw port-sec aging time 120
+sw port-sec aging type inact
+span bpduguard enable
+no cdp ena
+!
+int gig 0/1
+no sh
+sw host
+sw access vlan 20
+sw port-sec 
+sw port-sec max 5
+sw port-sec mac sticky
+sw port-sec violation restrict
+sw port-sec aging time 160
+sw port-sec aging type inact
+span bpduguard enable
+no cdp ena
+!
+int gig 3/3
+no sh
+sw tr encap dot1q
+sw mode tr
+sw tr native vlan 86
+!
+int gig 3/2
+no sh
+sw tr encap dot1q
+sw mode tr
+sw tr native vlan 86
+ex
+do wr
+

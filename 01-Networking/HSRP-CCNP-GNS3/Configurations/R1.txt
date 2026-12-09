@@ -1,0 +1,41 @@
+R1
+
+
+
+en
+conf t
+int gig 1/0
+no sh
+ip add 10.10.10.1 255.255.255.252
+ip ospf 1 area 0
+ip ospf hello 2
+ip ospf dead 8
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip nat inside
+!
+int gig 2/0
+no sh 
+ip add 10.10.10.5 255.255.255.252
+ip ospf 1 area 0
+ip ospf hello 2
+ip ospf dead 8
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip nat inside
+!
+int gig 0/0
+no sh
+ip add dhcp
+ip nat outside
+ex
+access 1 permit any
+ip nat inside source list 1 int gig 0/0 overload
+router ospf 1 
+router-id 1.1.1.1
+default-info originate always
+ex
+ip name-server 8.8.8.8
+ip domain-lookup
+do wr
+

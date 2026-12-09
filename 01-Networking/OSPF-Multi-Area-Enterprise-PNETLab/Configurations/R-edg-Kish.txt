@@ -1,0 +1,90 @@
+R-edg-Kish
+
+
+
+en
+conf t
+hostname R-edg-Kish
+int eth 0/0
+no sh
+ip add 20.20.20.1 255.255.255.252
+ip ospf 1 area 20
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip ospf hello 2
+ip ospf dead 8 
+ip ospf pri 10
+!
+int eth 0/1
+no sh
+ip add 20.20.20.5 255.255.255.252
+ip ospf 1 area 20
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip ospf hello 2
+ip ospf dead 8
+ip ospf pri 10 
+!
+int eth 3/3
+no sh
+ip add 60.60.60.2 255.255.255.252
+ip ospf 1 area 0
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip ospf hello 2
+ip ospf dead 8 
+ex
+router ospf 1 
+router-id 20.20.20.20
+passive default
+no passive eth 3/3
+no passive eth 0/0
+no passive eth 0/1
+area 20 range 20.0.0.0 255.0.0.0
+exit
+!
+crypto isakmp policy 1
+encryption aes 256
+authentication pre-share
+group 19
+ex
+crypto isakmp key <REDACTED_PRESHARED_KEY> address 80.80.80.2
+crypto ipsec transform-set to-hq esp-aes esp-sha256-hmac
+mode tunnel
+exi
+crypto ipsec profile to-hq-profile
+set transform-set to-hq
+!
+int tunnel 1
+ip mtu 1400
+tunnel mode ipsec ipv4
+tunnel protection ipsec profile to-hq-profile
+tunnel source eth 3/3
+tunnel dest 80.80.80.2
+ip add 200.200.200.2 255.255.255.252
+ex
+!
+crypto isakmp policy 2
+encryption aes 256
+authentication pre-share
+group 19
+ex
+crypto isakmp key <REDACTED_PRESHARED_KEY> address 70.70.70.2
+crypto ipsec transform-set to-esf esp-aes esp-sha256-hmac
+mode tunnel
+exi
+crypto ipsec profile to-esf-profile
+set transform-set to-esf
+!
+int tunnel 2
+ip mtu 1400
+tunnel mode ipsec ipv4
+tunnel protection ipsec profile to-esf-profile
+tunnel source eth 3/3
+tunnel dest 70.70.70.2
+ip add 215.215.215.1 255.255.255.252
+ex
+ip route 192.168.10.0 255.255.255.0 200.200.200.1
+ip route 192.168.30.0 255.255.255.0 215.215.215.2
+do wr
+

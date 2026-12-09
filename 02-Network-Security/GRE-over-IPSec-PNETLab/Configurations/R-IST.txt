@@ -1,0 +1,55 @@
+R-IST
+
+
+
+en
+conf t
+int loo 1
+no sh
+ip add 192.168.20.1 255.255.255.0
+ip nat inside
+!
+int eth 0/0
+no sh
+ip add 100.100.20.1 255.255.255.252
+ip nat outside
+ex
+ip access-list ext 100
+20 permit ip any any
+ex
+ip nat inside source list 100 int eth 0/0 overload
+!
+ip route 0.0.0.0 0.0.0.0 100.100.20.2
+ip route 192.168.10.0 255.255.255.0 10.10.10.1
+ip route 192.168.30.0 255.255.255.0 10.10.10.1
+!
+int tunnel 1
+no sh
+tunnel source eth 0/0
+tunnel dest 100.100.10.1
+ip add 10.10.10.2 255.255.255.252
+ex
+!
+crypto isakmp policy 1
+encryption aes 256
+authentication pre-share
+group 5
+exi
+!
+crypto isakmp key <REDACTED_PRESHARED_KEY> address 100.100.10.1
+!
+crypto ipsec transform-set mycisco esp-aes esp-sha-hmac 
+mode tunnel
+exi
+!
+crypto ipsec profile mycisco724
+set transform-set mycisco 
+exi
+!
+int tunnel 1
+ip mtu 1400
+tunnel mode ipsec ipv4
+tunnel protection ipsec profile mycisco724
+exit
+do wr
+

@@ -1,0 +1,49 @@
+R1-cor-a0
+
+
+
+en
+conf t
+host R1-cor-a0
+int eth 0/0
+no sh
+ip add 80.80.80.1 255.255.255.252
+ip ospf 1 area 0
+ip ospf hello 2
+ip ospf dead 8
+ip ospf authentication message-digest 
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+!
+int eth 0/1
+no sh
+ip add 100.100.100.1 255.255.255.252
+ip ospf 1 area 0
+ip ospf hello 2
+ip ospf dead 8
+ip ospf authentication message-digest 
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+!
+int eth 0/2
+no sh
+ip add 60.60.60.1 255.255.255.252
+ip ospf 1 area 0
+ip ospf hello 2
+ip ospf dead 8
+ip ospf authentication message-digest 
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+!
+int eth 3/3
+no sh
+ip add dhcp
+ex
+router ospf 1
+router-id 100.100.100.100
+default-info originate always
+passive default
+no passive eth 0/0
+no passive eth 0/1
+no passive eth 0/2
+no passive eth 3/3
+exit
+do wr
+

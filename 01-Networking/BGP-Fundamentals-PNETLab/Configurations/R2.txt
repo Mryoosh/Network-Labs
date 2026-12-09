@@ -1,0 +1,37 @@
+R2
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 10.10.10.2 255.255.255.252
+!
+int lo 1
+ip add 100.100.100.1 255.255.255.0
+ex
+!
+int lo 2
+ip add 192.168.0.1 255.255.255.0
+!
+int lo 3
+ip add 192.168.1.1 255.255.255.0
+!
+int lo 4
+ip add 192.168.2.1 255.255.255.0
+!
+int lo 5
+ip add 192.168.3.1 255.255.255.0
+ex
+router bgp 6100
+bgp router-id 2.2.2.2
+network 10.10.10.0 mask 255.255.255.252
+network 100.100.100.0 mask 255.255.255.0
+network 192.168.0.0 mask 255.255.255.0
+network 192.168.1.0 mask 255.255.255.0
+network 192.168.2.0 mask 255.255.255.0
+network 192.168.3.0 mask 255.255.255.0
+aggregate-add 192.168.0.0 255.255.252.0 summary-only
+neighbor 10.10.10.1 remote-as 6000
+ex
+do wr

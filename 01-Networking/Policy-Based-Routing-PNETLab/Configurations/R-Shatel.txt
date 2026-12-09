@@ -1,0 +1,21 @@
+R-Shatel
+
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 50.50.50.6 255.255.255.252
+!
+int fa 1/0
+no sh
+ip add 150.150.150.1 255.255.255.252
+ex
+router bgp 6200
+network 50.50.50.4 mask 255.255.255.252
+network 150.150.150.0 mask 255.255.255.252
+neighbor 150.150.150.2 remote-as 6000
+ex
+do wr
+

@@ -1,0 +1,23 @@
+OSPF Router-id
+
+Area 0
+R1-cor-a0 =  100.100.100.100
+R2-cor-a0 =  200.200.200.200
+
+
+Area 10
+R-edg-HQ =  10.10.10.10  
+Sw1-dist-HQ =  2.2.2.2
+Sw1-dist-HQ =  3.3.3.3
+
+
+Area 20
+R-edg-Kish =  20.20.20.20  
+Sw1-dist-Kish =  2.2.2.2
+Sw1-dist-Kish =  3.3.3.3
+
+
+Area 30
+R-edg-Esf =  30.30.30.30  
+Sw1-dist-Esf =  2.2.2.2
+Sw1-dist-Esf =  3.3.3.3

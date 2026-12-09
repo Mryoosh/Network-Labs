@@ -1,0 +1,28 @@
+R2
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 10.10.21.1 255.255.255.252
+!
+int fa 1/0
+no sh
+ip add 10.10.32.2 255.255.255.252
+ip ospf 1 area 0
+ip ospf hello 2
+ip ospf dead 8
+ip ospf authentication message-digest 
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ex
+router bgp 6300
+bgp router-id 2.2.2.2
+neighbor 10.10.21.2 remote-as 6200
+neighbor 10.10.32.1 remote-as 6300
+neighbor 10.10.34.2 remote-as 6300
+neighbor 10.10.32.1 next-hop-self
+neighbor 10.10.34.2 next-hop-self
+ex
+do wr
+

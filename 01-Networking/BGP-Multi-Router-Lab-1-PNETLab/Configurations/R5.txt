@@ -1,0 +1,31 @@
+R5
+
+
+en
+conf t
+int fa 0/0
+no sh
+ip add 10.10.45.2 255.255.255.252
+!
+int loo 1
+ip add 172.16.0.1 255.255.255.0
+!
+int loo 2
+ip add 172.16.1.1 255.255.255.0
+!
+int loo 3
+ip add 172.16.2.1 255.255.255.0
+!
+int loo 4
+ip add 172.16.3.1 255.255.255.0
+ex
+router bgp 6400
+bgp router-id 5.5.5.5
+neighbor 10.10.45.1 remote-as 6300
+network 172.16.0.0 mask 255.255.255.0
+network 172.16.1.0 mask 255.255.255.0
+network 172.16.2.0 mask 255.255.255.0
+network 172.16.3.0 mask 255.255.255.0
+ex
+do wr
+

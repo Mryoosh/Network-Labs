@@ -1,0 +1,46 @@
+R-edg-Tabriz
+
+
+
+en
+conf t
+int gig 0/0
+no sh
+ip add 100.100.100.1 255.255.255.252
+ip ospf 1 area 1
+!ip ospf 1 hello 2
+!ip ospf 1 dead 8
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip nat inside
+!
+int gig 1/0
+no sh
+ip add 100.100.100.5 255.255.255.252
+ip ospf 1 area 1
+!ip ospf 1 hello 2
+!ip ospf 1 dead 8
+ip ospf authentication message-digest
+ip ospf message-digest-key 1 md5 <REDACTED_SECRET>
+ip nat inside
+!
+int gig 6/0
+no sh
+ip add dhcp 
+ip nat outside
+ex
+router ospf 1
+router-id 20.20.20.20
+auto reference 1000
+ex
+access-list 100 permit ip any any
+ip nat inside source list 100 int gig 6/0 overload
+!
+int tunnel 1
+no sh
+tunnel source gig 6/0
+tunnel dest 192.168.1.12
+ip add 15.15.15.2 255.255.255.252
+ip ospf 1 area 0
+ex
+do wr

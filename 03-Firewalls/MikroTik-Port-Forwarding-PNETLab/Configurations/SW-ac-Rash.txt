@@ -1,0 +1,22 @@
+SW-ac-Rash
+
+
+
+en
+conf t
+host SW-ac-Rash
+span mod rapid
+int ra eth 0/0-3 , eth 1/0-3 , eth 2/0-3 , eth 3/0-3
+sh
+ex
+int eth 0/0
+no sh
+sw host
+!
+int eth 3/3
+no sh
+sw tr encap dot
+sw mode tr
+ex
+do wr
+

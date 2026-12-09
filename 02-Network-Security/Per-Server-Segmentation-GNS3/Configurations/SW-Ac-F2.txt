@@ -1,0 +1,46 @@
+SW-Ac-F2
+
+
+
+en
+conf t
+span mode rapid
+host SW-Ac-F2
+vlan 10
+vlan 20
+ex
+int ra gig 0/0-3 , gig 1/0-3 , gig 3/0-1
+sh
+ex
+int gig 3/3
+no sh
+sw tr encap dot
+sw mode tr
+sw tr allow vlan 10,20
+!
+int gig 0/0
+no sh
+sw host 
+sw acc vlan 10
+sw port-sec
+sw port-sec max 5
+sw port-sec mac sticky
+sw port-sec violation rest
+sw port-sec aging time 5
+sw port-sec aging type inac
+span bpduguard ena
+!
+int gig 0/1
+no sh
+sw host 
+sw acc vlan 20
+sw port-sec
+sw port-sec max 5
+sw port-sec mac sticky
+sw port-sec violation rest
+sw port-sec aging time 5
+sw port-sec aging type inac
+span bpduguard ena
+ex
+do wr
+

@@ -1,0 +1,7 @@
+OSPF Router-id
+
+Redge-teh    = 1.1.1.1
+Swdist-teh-1 = 1.1.1.2
+Swdist-teh-1 = 1.1.1.3
+
+Redge-rasht  = 2.2.2.1
